@@ -59,6 +59,8 @@ contract SmartWallet
 
     uint256 public lastFullWithdrawalTime;
 
+    uint256 public lastDailyWithdrawalTime;
+
     uint256 public minimumWithdrawalUpdates;
 
     uint256 public dailyWithdrawalLimitUpdates;
@@ -555,6 +557,8 @@ contract SmartWallet
             
             dailyWithdrawalCount++;
 
+            lastDailyWithdrawalTime = block.timestamp;
+
             emit DailyWithdrawalRecorded(
             msg.sender,
             dailyWithdrawalCount,
@@ -618,6 +622,8 @@ contract SmartWallet
                 }
             
             dailyWithdrawalCount++;
+
+            lastDailyWithdrawalTime = block.timestamp;
 
             emit DailyWithdrawalRecorded(
             msg.sender,
