@@ -384,6 +384,30 @@ contract SmartWallet
 
 
 
+
+    function getRemainingDailyWithdrawals() external view returns (uint256) 
+        {
+            if (block.timestamp / 1 days != lastWithdrawalDay) 
+                {
+                    return dailyWithdrawalLimit;
+                }
+        
+            if (dailyWithdrawalCount >= dailyWithdrawalLimit) 
+                {
+                    return 0;
+                }
+        
+            return dailyWithdrawalLimit - dailyWithdrawalCount;
+        }
+
+
+
+
+
+
+
+
+
     function getLastDepositTime() external view returns (uint256) 
 
         {
