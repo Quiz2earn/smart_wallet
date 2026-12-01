@@ -406,6 +406,18 @@ contract SmartWallet
 
 
 
+    function hasDailyWithdrawalLimitBeenUpdated() external view returns (bool) 
+        {
+            return dailyWithdrawalLimitUpdatedAt > 0;
+        }
+
+
+
+
+
+
+
+
 
 
     function getLastDepositTime() external view returns (uint256) 
