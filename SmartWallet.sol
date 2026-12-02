@@ -419,6 +419,39 @@ contract SmartWallet
 
 
 
+    function getDailyWithdrawalInfo()
+            external
+            view
+            returns (
+                uint256 dailyLimit,
+                uint256 withdrawalsToday,
+                uint256 remainingWithdrawals,
+                uint256 lastWithdrawalTime,
+                uint256 lastLimitUpdateTime
+            )
+        {
+            uint256 currentCount = getDailyWithdrawalCount();
+        
+            uint256 remaining = currentCount >= dailyWithdrawalLimit
+                ? 0
+                : dailyWithdrawalLimit - currentCount;
+        
+            return (
+                dailyWithdrawalLimit,
+                currentCount,
+                remaining,
+                lastDailyWithdrawalTime,
+                dailyWithdrawalLimitUpdatedAt
+            );
+        }
+
+
+
+
+
+
+
+
 
     function getLastDepositTime() external view returns (uint256) 
 
