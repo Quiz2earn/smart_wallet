@@ -480,6 +480,44 @@ contract SmartWallet
 
 
 
+    function canWithdrawAll() external view returns (bool) 
+        {
+            if (msg.sender != owner) return false;
+            if (paused) return false;
+            if (!whitelist[msg.sender]) return false;
+            if (address(this).balance == 0) return false;
+        
+            uint256 currentDay = block.timestamp / 1 days;
+        
+            if 
+            (
+                currentDay == lastWithdrawalDay &&
+                dailyWithdrawalCount >= dailyWithdrawalLimit
+            ) 
+
+            {
+                return false;
+            }
+
+
+            return true;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
